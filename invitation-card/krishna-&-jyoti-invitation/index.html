@@ -13,7 +13,7 @@
 
   <link rel="icon" type="image/png" sizes="512x512" href="../images/favicon.png">
     <link class="apple-touch-icon" sizes="512x512" href="../images/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#fbf3df;--bg2:#f1e0b3;--ink:#4a0815;--soft:#754a39;--gold:#b8860b;--vm:#a82222;
@@ -153,7 +153,7 @@ h1,h2,h3,p{margin:0}
 .sec h2 .dev{display:block;font-size:clamp(0.85rem, 3.5vw, 1rem);font-style:normal;color:var(--gold);margin-bottom:4px}
 .orn{width:60px;height:10px;margin:10px auto 20px;color:var(--gold)}
 
-/* --- UPGRADED FAMILY SECTION (Var Paksh / Vadhu Paksh) --- */
+/* --- FAMILY SECTION (Var Paksh / Vadhu Paksh) --- */
 .fam-container{display:flex;flex-direction:column;align-items:center;gap:24px;margin-top:10px}
 .fam-divider{width:40px;height:40px;margin:0 auto;opacity:0.8;color:var(--gold); display:flex; align-items:center; justify-content:center;}
 .fam-side{
@@ -180,28 +180,39 @@ h1,h2,h3,p{margin:0}
 .fam-side span.r{display:block;color:var(--soft);font-size:clamp(0.85rem, 3.4vw, 0.95rem);line-height:1.4}
 .fam-side small{display:block;margin-top:6px;color:var(--soft);font-size:clamp(0.75rem, 3vw, 0.82rem);line-height:1.35; font-style: italic;}
 
-/* Grouped Events block */
-.band{max-width:none;background:transparent; padding-top: 100px;}
-.band .in{max-width:580px;margin:0 auto;text-align:center}
-.band h2{text-align:center}
-.ev{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 12px;border-top:1px solid rgba(184,134,11,.35); transition: background 0.3s;}
-.ev:hover {background: rgba(184,134,11,0.03);}
-.ev.main{background:rgba(168,34,34,.06);padding:20px 12px;border-top-color:var(--gold);border-radius:12px; box-shadow: 0 4px 12px rgba(0,0,0,0.02);}
-.ev.main:hover{background:rgba(168,34,34,.08);}
-.dd{text-align:center;line-height:1.15;margin-bottom:8px}
-.dd b{display:block;font-size:clamp(1.8rem, 8vw, 2.5rem);font-weight:600;color:var(--vm)}
-.dd span{display:block;font-size:clamp(0.82rem, 3.4vw, 0.95rem); font-weight:500; text-transform:uppercase; letter-spacing:1px; margin-top:2px; color:var(--soft);}
-.dd small{display:block;font-size:clamp(0.7rem, 2.8vw, 0.8rem);color:var(--soft); margin-top:4px}
+/* --- EVENTS: maroon timeline with gold diamonds --- */
+.band{
+  max-width:none;padding:70px 22px 80px;text-align:left;
+  background:linear-gradient(180deg,#650b1e 0%,#4d0916 55%,#3f0712 100%);
+  border-top:1px solid rgba(224,184,90,.45);border-bottom:1px solid rgba(224,184,90,.45);
+  font-family:'Cormorant Garamond','Fraunces',Georgia,serif;
+}
+.band .in{max-width:520px;margin:0 auto}
+.band h2{text-align:center;color:#fbf1dc;font-weight:500}
+.band h2 .dev{color:#e8c25c}
+.band .orn{color:#e0b85a;margin:12px auto 36px}
 
-.ev-details{text-align:center;width:100%; max-width:400px; margin:0 auto}
-.sub-ev{padding:14px 0; border-bottom:1px dashed rgba(184,134,11,0.25); text-align:center;}
-.sub-ev:last-child{border-bottom:none; padding-bottom:0;}
-.sub-ev h3{font-size:clamp(1.15rem, 4.5vw, 1.3rem);font-weight:600;font-style:italic; color:var(--ink);}
-.sub-ev h3 .dev{font-size:clamp(0.75rem, 3vw, 0.85rem);font-style:normal;color:var(--gold);display:block; margin-bottom:2px}
-.sub-meta{color:var(--vm);font-size:clamp(0.85rem, 3.5vw, 0.95rem);font-weight:600;margin-top:6px;display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;}
-.sub-meta .dot{color:var(--gold);font-size:0.8rem;}
-.sub-meta .vn{color:var(--mr);font-weight:500;}
-.sub-ev a.cal-link{display:inline-block;margin-top:6px;font-size:0.8rem;color:var(--soft);text-decoration:underline; opacity:0.9; font-weight: 500;}
+.tl{position:relative;padding-left:44px}
+.tl::before{content:"";position:absolute;left:0;top:22px;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(#e0b85a 85%,transparent)}
+.day{margin-bottom:clamp(30px,9vw,46px)}
+.day:last-child{margin-bottom:0}
+
+.dd{padding-bottom:14px;border-bottom:1px solid rgba(224,184,90,.38)}
+.dd b{display:block;position:relative;font-size:clamp(2rem,8.4vw,3rem);font-weight:500;font-style:italic;line-height:1.15;color:#fbf1dc}
+.dd b::before{
+  content:"";position:absolute;left:-44px;top:calc(.575em - 13px);
+  box-sizing:content-box;width:14px;height:14px;border:6px solid #3a040f;background:#e8c872;
+  transform:translateX(-50%) rotate(45deg);box-shadow:0 0 0 1px rgba(224,184,90,.4);
+}
+.day.main .dd b::before{background:#f4a62a;box-shadow:0 0 0 1px rgba(244,166,42,.5),0 0 14px rgba(244,166,42,.5)}
+.dd span{display:block;margin-top:2px;font-size:clamp(1.02rem,4.3vw,1.2rem);color:#e8c25c}
+
+.se{padding:clamp(16px,4.5vw,22px) 0;border-bottom:1px solid rgba(224,184,90,.38)}
+.se:last-child{border-bottom:0;padding-bottom:0}
+.se h3{font-size:clamp(1.3rem,5.4vw,1.65rem);font-weight:500;font-style:italic;line-height:1.2;color:#fbf1dc}
+.se h3 .dev{font-style:normal;font-weight:700;font-size:.72em;margin-left:6px;color:#e8c25c}
+.me{margin-top:6px;font-size:clamp(1.02rem,4.4vw,1.25rem);color:rgba(251,241,220,.72)}
+.cal-link{display:inline-block;margin-top:8px;font-size:.85rem;color:#e8c25c;opacity:.85;text-decoration:underline;text-underline-offset:3px}
 
 /* Countdown Card */
 .countdown-box{
@@ -405,10 +416,10 @@ function side(p,label,rel,gr){
     if(p.g) names.push(p.g);
     grand = '<small>'+gr+' '+names.join(' &amp; ')+'</small>';
   }
-  // Changed format to Mrs. [Mother] & Mr. [Father] (Ladies first)
+  // Format: Mrs. [Mother] & Mr. [Father] (Ladies first)
   return '<div class="fam-side"><span class="dev">'+label+'</span><b>'+p.n+'</b><span class="r">'+rel+' of Mrs. '+p.m+' &amp; Mr. '+p.f+'</span>'+grand+'</div>';
 }
-// Swapped so Bride comes first
+// Bride comes first
 document.getElementById('fam').innerHTML=side(C.bride,'वधू पक्ष','Daughter','Granddaughter of')+'<div class="fam-divider"><svg width="40" height="20"><use href="#floral-div"/></svg></div>'+side(C.groom,'वर पक्ष','Son','Grandson of');
 
 var W=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
@@ -425,7 +436,7 @@ function gcal(e,loc){
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.n+' – '+C.bn+' & '+C.gn)+'&dates='+utc(s)+'/'+utc(new Date(+s+3*36e5))+'&location='+encodeURIComponent(loc);
 }
 
-// Event Grouping Logic
+// Group events by date
 var groupedEvents = [];
 C.events.forEach(function(e) {
   var last = groupedEvents[groupedEvents.length - 1];
@@ -437,35 +448,24 @@ C.events.forEach(function(e) {
   }
 });
 
-document.getElementById('events').innerHTML = groupedEvents.map(function(g){
+// Timeline render
+document.getElementById('events').innerHTML = '<div class="tl">' + groupedEvents.map(function(g){
   var p = g.d.split('-'), dt = new Date(Date.UTC(+p[0],p[1]-1,+p[2]));
-  
-  var html = '<article class="ev rv'+(g.main?' main':'')+'">';
-  html += '<div class="dd"><b>'+(+p[2])+'</b><span>'+MN[p[1]-1]+'</span><small>'+W[dt.getUTCDay()]+'</small></div>';
-  html += '<div class="ev-details">';
-  
+  var html = '<article class="day rv'+(g.main?' main':'')+'">';
+  html += '<div class="dd"><b>'+(+p[2])+' '+MN[p[1]-1]+'</b><span>'+W[dt.getUTCDay()]+(g.main?', wedding day':'')+'</span></div>';
+
   g.items.forEach(function(e) {
     var loc = e.l || ((e.v?e.v+', ':'')+e.a);
-    html += '<div class="sub-ev">';
-    html += '<h3><span class="dev">'+e.h+'</span>'+e.n+'</h3>';
-    
-    html += '<div class="sub-meta">';
-    if(e.txt) html += '<span class="tm">'+e.txt+'</span>';
-    else if(e.t) html += '<span class="tm">'+fmt(e.t)+'</span>';
-    
-    if((e.t || e.txt) && e.v) html += '<span class="dot">•</span>';
-    if(e.v) html += '<span class="vn">'+e.v+'</span>';
-    html += '</div>';
-    
+    var tm = e.txt || (e.t ? fmt(e.t) : '');
+    html += '<div class="se">';
+    html += '<h3>'+e.n+' <span class="dev">'+e.h+'</span></h3>';
+    html += '<p class="me">'+tm+(tm && e.v ? ', ' : '')+(e.v || '')+'</p>';
     html += '<a href="'+gcal(e,loc)+'" target="_blank" rel="noopener" class="cal-link">Add to Calendar</a>';
     html += '</div>';
   });
-  
-  html += '</div></article>';
-  return html;
-}).join('');
 
-
+  return html + '</article>';
+}).join('') + '</div>';
 
 // Rose petals
 var pc=document.getElementById('petals'),colors=['var(--vm)','#d2948e','#e2a49f','var(--red1)'];
